@@ -1,76 +1,76 @@
 {
- "actualizado": "2026-11-27T19:55+00:00",
+ "actualizado": "2026-12-01T00:02+00:00",
  "fechas": {
   "hrc": "2026-11-25",
-  "usdclp": "2026-11-27"
+  "usdclp": "2026-12-01"
  },
  "proyecciones": {
   "spot": {
-   "fecha_objetivo": "2026-11-27",
-   "usdclp": 1037.91,
+   "fecha_objetivo": "2026-12-01",
+   "usdclp": 1034.97,
    "hrc": {
     "cny_t": 3166.0,
-    "fob_usd_t": 419.7,
-    "fob_clp_t": 435656,
-    "puesto_usd_t": 501.7,
-    "puesto_clp_t": 520729
+    "fob_usd_t": 420.4,
+    "fob_clp_t": 435142,
+    "puesto_usd_t": 502.4,
+    "puesto_clp_t": 519999
    },
    "galv": {
-    "fob_usd_t": 656.1,
-    "fob_clp_t": 680995,
-    "puesto_usd_t": 746.4,
-    "puesto_clp_t": 774655
+    "fob_usd_t": 656.8,
+    "fob_clp_t": 679786,
+    "puesto_usd_t": 747.1,
+    "puesto_clp_t": 773206
    }
   },
   "1m": {
-   "fecha_objetivo": "2026-12-27",
-   "usdclp": 1038.16,
+   "fecha_objetivo": "2026-12-31",
+   "usdclp": 1035.17,
    "hrc": {
-    "cny_t": 3135.3,
-    "fob_usd_t": 415.7,
-    "fob_clp_t": 431534,
-    "puesto_usd_t": 497.5,
-    "puesto_clp_t": 516480
+    "cny_t": 3158.6,
+    "fob_usd_t": 419.5,
+    "fob_clp_t": 434205,
+    "puesto_usd_t": 501.4,
+    "puesto_clp_t": 519043
    },
    "galv": {
-    "fob_usd_t": 652.0,
-    "fob_clp_t": 676932,
-    "puesto_usd_t": 742.1,
-    "puesto_clp_t": 770467
+    "fob_usd_t": 655.8,
+    "fob_clp_t": 678896,
+    "puesto_usd_t": 746.1,
+    "puesto_clp_t": 772298
    }
   },
   "3m": {
-   "fecha_objetivo": "2027-02-26",
-   "usdclp": 1038.27,
+   "fecha_objetivo": "2027-03-02",
+   "usdclp": 1035.36,
    "hrc": {
-    "cny_t": 3176.5,
-    "fob_usd_t": 421.1,
-    "fob_clp_t": 437249,
-    "puesto_usd_t": 503.1,
-    "puesto_clp_t": 522402
+    "cny_t": 3193.7,
+    "fob_usd_t": 424.1,
+    "fob_clp_t": 439116,
+    "puesto_usd_t": 506.2,
+    "puesto_clp_t": 524138
    },
    "galv": {
-    "fob_usd_t": 657.5,
-    "fob_clp_t": 682674,
-    "puesto_usd_t": 747.8,
-    "puesto_clp_t": 776417
+    "fob_usd_t": 660.5,
+    "fob_clp_t": 683852,
+    "puesto_usd_t": 750.9,
+    "puesto_clp_t": 777440
    }
   },
   "6m": {
-   "fecha_objetivo": "2027-05-28",
-   "usdclp": 1038.12,
+   "fecha_objetivo": "2027-06-01",
+   "usdclp": 1035.17,
    "hrc": {
-    "cny_t": 3164.2,
-    "fob_usd_t": 419.5,
-    "fob_clp_t": 435498,
-    "puesto_usd_t": 501.5,
-    "puesto_clp_t": 520579
+    "cny_t": 3195.8,
+    "fob_usd_t": 424.4,
+    "fob_clp_t": 439330,
+    "puesto_usd_t": 506.5,
+    "puesto_clp_t": 524348
    },
    "galv": {
-    "fob_usd_t": 655.9,
-    "fob_clp_t": 680885,
-    "puesto_usd_t": 746.1,
-    "puesto_clp_t": 774556
+    "fob_usd_t": 660.8,
+    "fob_clp_t": 684023,
+    "puesto_usd_t": 751.2,
+    "puesto_clp_t": 777605
    }
   }
  },
@@ -78,58 +78,58 @@
   {
    "contrato": "HC2612",
    "vence": "2026-12-15",
-   "settle_cny": 3114.0,
-   "volumen": 156,
-   "fecha": "2026-11-27"
+   "settle_cny": 3124.0,
+   "volumen": 276,
+   "fecha": "2026-11-30"
   },
   {
    "contrato": "HC2701",
    "vence": "2027-01-15",
-   "settle_cny": 3169.0,
-   "volumen": 562583,
-   "fecha": "2026-11-27"
+   "settle_cny": 3191.0,
+   "volumen": 491040,
+   "fecha": "2026-11-30"
   },
   {
    "contrato": "HC2702",
    "vence": "2027-02-15",
-   "settle_cny": 3180.0,
-   "volumen": 101,
-   "fecha": "2026-11-27"
+   "settle_cny": 3198.0,
+   "volumen": 120,
+   "fecha": "2026-11-30"
   },
   {
    "contrato": "HC2703",
    "vence": "2027-03-15",
-   "settle_cny": 3171.0,
-   "volumen": 70416,
-   "fecha": "2026-11-27"
+   "settle_cny": 3190.0,
+   "volumen": 64291,
+   "fecha": "2026-11-30"
   },
   {
    "contrato": "HC2704",
    "vence": "2027-04-15",
-   "settle_cny": 3178.0,
-   "volumen": 18,
-   "fecha": "2026-11-27"
+   "settle_cny": 3197.0,
+   "volumen": 75,
+   "fecha": "2026-11-30"
   },
   {
    "contrato": "HC2705",
    "vence": "2027-05-15",
-   "settle_cny": 3168.0,
-   "volumen": 395613,
-   "fecha": "2026-11-27"
+   "settle_cny": 3192.0,
+   "volumen": 437991,
+   "fecha": "2026-11-30"
   },
   {
    "contrato": "HC2706",
    "vence": "2027-06-15",
-   "settle_cny": 3159.0,
-   "volumen": 5,
-   "fecha": "2026-11-27"
+   "settle_cny": 3199.0,
+   "volumen": 143,
+   "fecha": "2026-11-30"
   },
   {
    "contrato": "HC2707",
    "vence": "2027-07-15",
-   "settle_cny": 3162.0,
-   "volumen": 2195,
-   "fecha": "2026-11-27"
+   "settle_cny": 3192.0,
+   "volumen": 756,
+   "fecha": "2026-11-30"
   },
   {
    "contrato": "HC2708",
@@ -137,14 +137,21 @@
    "settle_cny": 3173.0,
    "volumen": 6,
    "fecha": "2026-11-27"
+  },
+  {
+   "contrato": "HC2709",
+   "vence": "2027-09-15",
+   "settle_cny": 3197.0,
+   "volumen": 12,
+   "fecha": "2026-11-30"
   }
  ],
  "parametros": {
-  "cny_por_usd": 6.675,
+  "cny_por_usd": 6.6639,
   "tpm_pct": 4.5,
   "tasas_usd_pct": {
-   "1m": 4.21,
-   "3m": 4.36,
+   "1m": 4.27,
+   "3m": 4.35,
    "6m": 4.46
   },
   "premio_galv_usd_t": 236.4,
