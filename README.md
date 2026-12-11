@@ -2,7 +2,7 @@
 
 Dashboard con el spot y la proyección a 1, 3 y 6 meses de:
 
-- **HRC China**: spot de Shanghái y curva de futuros SHFE.
+- **HRC China**: precio de referencia (contrato SHFE principal) y curva de futuros SHFE.
 - **Galvanizado Z180 0,80 mm**: HRC más un premio calibrado con compras reales.
 - **USD/CLP**: dólar observado y forward teórico por diferencial de tasas.
 

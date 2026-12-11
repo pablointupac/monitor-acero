@@ -167,7 +167,7 @@ function renderCards() {
   };
   const s = P.spot.usdclp;
   document.getElementById("cards").innerHTML =
-    steelCard("hrc", "Bobina laminada en caliente (HRC)", `Spot Shanghái ${fmt(P.spot.hrc.cny_t)} CNY/t · ${fdate(L.fechas.hrc)}`) +
+    steelCard("hrc", "Bobina laminada en caliente (HRC)", `Futuro SHFE principal ${fmt(P.spot.hrc.cny_t)} CNY/t · ${fdate(L.fechas.hrc)}`) +
     steelCard("galv", "Galvanizado Z180 0,80 mm", `HRC + premio ${fmt(L.parametros.premio_galv_usd_t)} USD/t`) +
     `<div class="card">
       <div class="label">Dólar observado</div>

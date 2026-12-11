@@ -35,26 +35,15 @@ HISTORY_FIELDS = [
 
 # ---------------------------------------------------------------- fuentes
 
-def hrc_spot():
-    """Spot HRC Shanghái (CNY/t, con IVA) del último día hábil chino."""
-    # akshare >=1.20 usa `symbols="HC"`; versiones anteriores usaban `vars_list=["HC"]`.
-    variantes = ({"symbols": "HC"}, {"vars_list": ["HC"]})
-    d = date.today()
-    ultimo_error = None
-    for _ in range(10):
-        for kw in variantes:
-            try:
-                df = ak.futures_spot_price(d.strftime("%Y%m%d"), **kw)
-                if df is not None and len(df):
-                    return d.isoformat(), float(df.iloc[0]["spot_price"])
-            except TypeError as e:  # parámetro no soportado por esta versión
-                ultimo_error = e
-                continue
-            except Exception as e:
-                ultimo_error = e
-                break
-        d -= timedelta(days=1)
-    raise RuntimeError(f"No se pudo obtener el spot HRC (último error: {ultimo_error!r})")
+def hrc_spot(curve):
+    """Precio de referencia "spot" HRC (CNY/t, con IVA): liquidación del contrato SHFE de
+    mayor volumen (el principal) en la última fecha operada.
+
+    Reemplaza al spot de 100ppi.com, que desde dic-2026 exige un desafío anti-bot de JS
+    (no se esquiva). Difiere del spot real en ~15 CNY/t en promedio (jul-2026: -15,3).
+    """
+    c = max(curve, key=lambda x: x["volumen"])
+    return c["fecha"], c["settle_cny"]
 
 
 def hrc_curve():
@@ -222,11 +211,15 @@ def premio_galvanizado(history):
     fob = compra["precio_usd_t"]
     if compra["incoterm"].upper() in ("CFR", "CIF"):
         fob -= CONFIG["costos_chile"]["flete_usd_t"]
-    ref = [float(r["hrc_fob_usd"]) for r in history
-           if r["fecha"].startswith(compra["mes"]) and r.get("hrc_fob_usd")]
-    if not ref:
-        raise RuntimeError(f"No hay histórico HRC para {compra['mes']} para calibrar el galvanizado")
-    hrc_ref = sum(ref) / len(ref)
+    if compra.get("hrc_fob_ref_usd_t"):
+        # Referencia fija calculada con la misma base que el spot actual (futuros SHFE).
+        hrc_ref = float(compra["hrc_fob_ref_usd_t"])
+    else:
+        ref = [float(r["hrc_fob_usd"]) for r in history
+               if r["fecha"].startswith(compra["mes"]) and r.get("hrc_fob_usd")]
+        if not ref:
+            raise RuntimeError(f"No hay histórico HRC para {compra['mes']} para calibrar el galvanizado")
+        hrc_ref = sum(ref) / len(ref)
     return fob - hrc_ref, {**compra, "fob_usd_t": round(fob, 1), "hrc_fob_ref_usd_t": round(hrc_ref, 1)}
 
 
@@ -250,8 +243,8 @@ def save_history(rows):
 def main():
     history = load_history()
 
-    hrc_fecha, spot_cny = hrc_spot()
     curve = hrc_curve()
+    hrc_fecha, spot_cny = hrc_spot(curve)
     cny_usd, cny_fuente = cny_por_usd()
     clp_fecha, usdclp, clp_fuente = dolar_observado()
     tasa_clp = tpm()
@@ -300,7 +293,7 @@ def main():
             "iva_china_pct": CONFIG["iva_china_pct"],
         },
         "fuentes": {
-            "hrc_spot": "100ppi.com vía akshare (spot Shanghái)",
+            "hrc_spot": "Futuros SHFE, contrato principal (Sina vía akshare)",
             "hrc_futuros": "SHFE vía Sina/akshare",
             "usdclp": clp_fuente,
             "cny": cny_fuente,
