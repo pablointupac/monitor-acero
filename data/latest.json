@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-11T16:37+00:00",
+ "actualizado": "2026-12-11T19:24+00:00",
  "fechas": {
   "hrc": "2026-12-11",
   "usdclp": "2026-12-11"
@@ -20,6 +20,12 @@
     "fob_clp_t": 670440,
     "puesto_usd_t": 741.6,
     "puesto_clp_t": 763137
+   },
+   "crc": {
+    "fob_usd_t": 504.6,
+    "fob_clp_t": 519267,
+    "puesto_usd_t": 589.5,
+    "puesto_clp_t": 606673
    }
   },
   "1m": {
@@ -37,6 +43,12 @@
     "fob_clp_t": 667902,
     "puesto_usd_t": 738.9,
     "puesto_clp_t": 760522
+   },
+   "crc": {
+    "fob_usd_t": 502.0,
+    "fob_clp_t": 516704,
+    "puesto_usd_t": 586.9,
+    "puesto_clp_t": 604032
    }
   },
   "3m": {
@@ -54,6 +66,12 @@
     "fob_clp_t": 670247,
     "puesto_usd_t": 741.2,
     "puesto_clp_t": 762959
+   },
+   "crc": {
+    "fob_usd_t": 504.2,
+    "fob_clp_t": 519029,
+    "puesto_usd_t": 589.1,
+    "puesto_clp_t": 606447
    }
   },
   "6m": {
@@ -71,6 +89,12 @@
     "fob_clp_t": 669596,
     "puesto_usd_t": 740.8,
     "puesto_clp_t": 762250
+   },
+   "crc": {
+    "fob_usd_t": 503.9,
+    "fob_clp_t": 518453,
+    "puesto_usd_t": 588.8,
+    "puesto_clp_t": 605817
    }
   }
  },
@@ -162,6 +186,17 @@
    "hrc_fob_ref_usd_t": 429.6,
    "producto": "Galvanizado 0,80 x 1220 mm Z180 ASTM A653 SS40",
    "fob_usd_t": 668
+  },
+  "premio_crc_usd_t": 91.5,
+  "compra_referencia_crc": {
+   "mes": "2026-01",
+   "fecha_cierre": "2026-01-07",
+   "mes_internacion": "2026-04",
+   "precio_usd_t": 574,
+   "incoterm": "CIF",
+   "hrc_fob_ref_usd_t": 417.5,
+   "producto": "Laminado en frío 1,35 mm CIF Valparaíso",
+   "fob_usd_t": 509
   },
   "flete_usd_t": 65,
   "internacion_pct": 3.5,
