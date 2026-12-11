@@ -6,6 +6,17 @@
   },
   "iva_china_pct": 13,
   "horizontes_dias": { "1m": 30, "3m": 91, "6m": 182 },
+  "compras_crc": [
+    {
+      "mes": "2026-01",
+      "fecha_cierre": "2026-01-07",
+      "mes_internacion": "2026-04",
+      "precio_usd_t": 574,
+      "incoterm": "CIF",
+      "hrc_fob_ref_usd_t": 417.5,
+      "producto": "Laminado en frío 1,35 mm CIF Valparaíso"
+    }
+  ],
   "compras_galvanizado": [
     {
       "mes": "2026-07",

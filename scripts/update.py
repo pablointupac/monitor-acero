@@ -205,9 +205,9 @@ def puesto_chile(fob):
     return (fob + c["flete_usd_t"]) * (1 + c["internacion_pct"] / 100) * (1 + c["arancel_pct"] / 100)
 
 
-def premio_galvanizado(history):
-    """Premio USD/t del galvanizado sobre HRC FOB, según la última compra registrada."""
-    compra = sorted(CONFIG["compras_galvanizado"], key=lambda c: c["mes"])[-1]
+def premio_compra(clave, history):
+    """Premio USD/t de un producto sobre HRC FOB, según su última compra registrada en config."""
+    compra = sorted(CONFIG[clave], key=lambda c: c["mes"])[-1]
     fob = compra["precio_usd_t"]
     if compra["incoterm"].upper() in ("CFR", "CIF"):
         fob -= CONFIG["costos_chile"]["flete_usd_t"]
@@ -250,7 +250,8 @@ def main():
     tasa_clp = tpm()
     tasas_usd = {"1m": fred_last("DGS1MO")[1], "3m": fred_last("DGS3MO")[1], "6m": fred_last("DGS6MO")[1]}
 
-    premio, compra_ref = premio_galvanizado(history)
+    premio, compra_ref = premio_compra("compras_galvanizado", history)
+    premio_crc, compra_crc = premio_compra("compras_crc", history)
 
     horizontes = {"spot": 0, **CONFIG["horizontes_dias"]}
     proy = {}
@@ -260,6 +261,7 @@ def main():
         fx = usdclp if dias == 0 else forward_teorico(usdclp, tasa_clp, tasas_usd[h], dias)
         hrc = fob_usd(cny, cny_usd)
         galv = hrc + premio
+        crc = hrc + premio_crc
         proy[h] = {
             "fecha_objetivo": target.isoformat(),
             "usdclp": round(fx, 2),
@@ -276,6 +278,12 @@ def main():
                 "puesto_usd_t": round(puesto_chile(galv), 1),
                 "puesto_clp_t": round(puesto_chile(galv) * fx),
             },
+            "crc": {
+                "fob_usd_t": round(crc, 1),
+                "fob_clp_t": round(crc * fx),
+                "puesto_usd_t": round(puesto_chile(crc), 1),
+                "puesto_clp_t": round(puesto_chile(crc) * fx),
+            },
         }
 
     latest = {
@@ -289,6 +297,8 @@ def main():
             "tasas_usd_pct": tasas_usd,
             "premio_galv_usd_t": round(premio, 1),
             "compra_referencia": compra_ref,
+            "premio_crc_usd_t": round(premio_crc, 1),
+            "compra_referencia_crc": compra_crc,
             **CONFIG["costos_chile"],
             "iva_china_pct": CONFIG["iva_china_pct"],
         },
