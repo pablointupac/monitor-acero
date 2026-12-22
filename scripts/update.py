@@ -94,6 +94,48 @@ def fred_last(series):
     return rows[-1][0], float(rows[-1][1])
 
 
+def treasury_tasas():
+    """Rendimientos constantes a 1/3/6 meses (%) del Tesoro de EE.UU. (misma serie que FRED DGS1MO/3MO/6MO)."""
+    año = date.today().year
+    url = ("https://home.treasury.gov/resource-center/data-chart-center/interest-rates/"
+           f"daily-treasury-rates.csv/{año}/all")
+    ultimo = None
+    for i in range(3):
+        try:
+            r = HTTP.get(url, params={"type": "daily_treasury_yield_curve",
+                                      "field_tdr_date_value": año, "page": "", "_format": "csv"}, timeout=30)
+            r.raise_for_status()
+            for row in csv.DictReader(io.StringIO(r.text)):
+                try:
+                    return {"1m": float(row["1 Mo"]), "3m": float(row["3 Mo"]), "6m": float(row["6 Mo"])}
+                except (ValueError, KeyError):
+                    continue
+            raise RuntimeError("CSV del Tesoro sin filas válidas")
+        except Exception as e:
+            ultimo = e
+            print(f"Tesoro EE.UU. intento {i + 1}/3 falló: {e}", file=sys.stderr)
+            time.sleep(5 * (i + 1))
+    raise ultimo
+
+
+def tasas_usd_fn():
+    """Tasas USD 1/3/6m: Tesoro EE.UU. -> FRED -> último valor guardado. Devuelve (tasas, fuente)."""
+    try:
+        return treasury_tasas(), "Tesoro de EE.UU. (rendimientos 1/3/6 meses)"
+    except Exception as e:
+        print("Tasas USD: Tesoro falló:", e, file=sys.stderr)
+    try:
+        return {"1m": fred_last("DGS1MO")[1], "3m": fred_last("DGS3MO")[1], "6m": fred_last("DGS6MO")[1]}, "FRED (T-Bills 1/3/6 meses)"
+    except Exception as e:
+        print("Tasas USD: FRED falló:", e, file=sys.stderr)
+    try:
+        v = json.loads((DATA / "latest.json").read_text(encoding="utf-8"))["parametros"]["tasas_usd_pct"]
+        print(f"Tasas USD: usando último valor guardado ({v})", file=sys.stderr)
+        return {k: float(x) for k, x in v.items()}, "Último valor guardado (fuentes no disponibles)"
+    except Exception:
+        raise RuntimeError("No se pudieron obtener las tasas USD de ninguna fuente")
+
+
 def cny_por_usd():
     try:
         d = HTTP.get("https://open.er-api.com/v6/latest/USD", timeout=30).json()
@@ -248,7 +290,7 @@ def main():
     cny_usd, cny_fuente = cny_por_usd()
     clp_fecha, usdclp, clp_fuente = dolar_observado()
     tasa_clp = tpm()
-    tasas_usd = {"1m": fred_last("DGS1MO")[1], "3m": fred_last("DGS3MO")[1], "6m": fred_last("DGS6MO")[1]}
+    tasas_usd, tasas_fuente = tasas_usd_fn()
 
     premio, compra_ref = premio_compra("compras_galvanizado", history)
     premio_crc, compra_crc = premio_compra("compras_crc", history)
@@ -307,7 +349,7 @@ def main():
             "hrc_futuros": "SHFE vía Sina/akshare",
             "usdclp": clp_fuente,
             "cny": cny_fuente,
-            "tasas_usd": "FRED (T-Bills 1/3/6 meses)",
+            "tasas_usd": tasas_fuente,
             "tpm": "mindicador.cl (BCCh)",
         },
     }
